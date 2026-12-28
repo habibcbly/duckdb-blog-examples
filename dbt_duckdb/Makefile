@@ -1,13 +1,13 @@
 .PHONY: setup-postgres force-clean-pg-container setup-env run-dbt serve-chart clean-up
 
 setup-postgres:
-	docker run --name postgres-dbt-duckdb -e POSTGRES_PASSWORD=mysecretpassword -p 5466:5432 -d postgres:17.4
+	docker run --name postgres-dbt-duckdb -e POSTGRES_PASSWORD=mysecretpassword -p 5466:5432 --pull always -d postgres:17
 	docker exec -it postgres-dbt-duckdb apt-get update
 	docker exec -it postgres-dbt-duckdb apt-get install -y postgresql-17-postgis-3 postgis
 	docker exec -it postgres-dbt-duckdb psql -U postgres -c 'create extension postgis'
 
 setup-python:
-	python -m venv venv_dbt_duckdb && \
+	python3 -m venv venv_dbt_duckdb && \
 	source venv_dbt_duckdb/bin/activate && \
 	pip install -r requirements.txt
 
